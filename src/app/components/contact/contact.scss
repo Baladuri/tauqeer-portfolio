@@ -1,0 +1,68 @@
+/* The host fills the viewport below the sticky nav so the page has enough
+   height for a #contact anchor jump to land the section top exactly under
+   the nav — a shorter final section can never reach the top on max scroll. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.contact {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 72px;
+
+  .container {
+    width: 100%;
+  }
+}
+
+.contact-heading {
+  margin-top: 24px;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 36px;
+  margin-top: 40px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: 24px;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .contact {
+    padding-block: 64px;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

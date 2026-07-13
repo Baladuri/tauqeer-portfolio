@@ -1,0 +1,63 @@
+.about {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding-block: 72px;
+  border-bottom: 1px solid var(--color-border);
+
+  .container {
+    width: 100%;
+  }
+}
+
+/* Bio + interest tags as one compact block, with a visible ambient glow
+   providing the section's sense of depth (no blur — the gradient is
+   already soft; blurring diluted it to invisibility). */
+.about-content {
+  position: relative;
+  margin-top: 32px;
+  max-width: 62ch;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -55% -30%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 138, 61, 0.12) 0%,
+      rgba(255, 138, 61, 0.05) 45%,
+      transparent 72%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.about-bio {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+.about-interests {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+
+  .tag {
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .about {
+    padding-block: 56px;
+  }
+}

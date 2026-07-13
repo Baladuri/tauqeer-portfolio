@@ -1,0 +1,159 @@
+.hero {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-height));
+  padding-block: 48px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-right: 56px;
+}
+
+.hero-badge {
+  background: var(--color-cream);
+  color: var(--color-on-cream);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+}
+
+.hero-name {
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.hero-role {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.hero-role-bracket {
+  color: var(--color-accent);
+}
+
+.hero-role-word {
+  color: var(--color-accent);
+  font-weight: 500;
+  display: inline-block;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+
+  &.fading {
+    opacity: 0;
+  }
+}
+
+.hero-role-cursor {
+  color: var(--color-accent);
+  margin-left: 3px;
+  animation: cursor-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes cursor-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-role-cursor {
+    animation: none;
+  }
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  max-width: 32ch;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.hero-see-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding-left: 56px;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  width: min(100%, 440px);
+
+  /* Ambient amber glow behind the photo — diffuse, barely-there depth cue */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -22%;
+    background: radial-gradient(circle at center, rgba(255, 138, 61, 0.07) 0%, transparent 65%);
+    filter: blur(48px);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.hero-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.hero-icons {
+  width: min(100%, 460px);
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 48px;
+    padding-block: 56px;
+  }
+
+  .hero-text {
+    padding-right: 0;
+  }
+
+  .hero-visual {
+    padding-left: 0;
+  }
+}

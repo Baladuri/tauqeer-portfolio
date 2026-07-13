@@ -1,0 +1,184 @@
+/* ============================================
+   Design tokens
+   ============================================ */
+:root {
+  /* Colors */
+  --color-bg: #01132c;          /* dark near-black navy background (sampled from reference) */
+  --color-bg-raised: #062040;   /* slightly lighter navy for cards/menus */
+  --color-accent: #ff8a3d;      /* amber/orange accent */
+  --color-accent-hover: #ffa05e;
+  --color-cream: #e8dcc4;       /* badge background */
+  --color-text: #f4f2ec;        /* off-white body text */
+  --color-text-muted: rgba(244, 242, 236, 0.65);
+  --color-border: rgba(244, 242, 236, 0.14); /* thin low-opacity dividers */
+  --color-on-accent: #01132c;   /* text on amber buttons */
+  --color-on-cream: #4a3d24;    /* text on cream badge */
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 72px;
+}
+
+/* ============================================
+   Reset / base
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ============================================
+   Shared utilities
+   ============================================ */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Numbered section label, e.g. "02 — EXPERIENCE" */
+.section-label {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Amber filled button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+/* Outlined amber button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent);
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 138, 61, 0.1);
+  }
+}
+
+/* Outlined tag pill (skills, interests) */
+.tag {
+  display: inline-flex;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Quiet fade-up entrance for sections (applied via .reveal + .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* One-shot staggered fade-up on initial page load (hero).
+   Set --reveal-index per element; runs once, no JS. */
+@keyframes reveal-load {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-load {
+  animation: reveal-load 0.3s ease both;
+  animation-delay: calc(var(--reveal-index, 0) * 100ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal-load {
+    animation: none;
+  }
+}

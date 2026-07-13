@@ -1,0 +1,18 @@
+<section class="skills" id="skills">
+  <div class="container">
+    <p class="section-label" appReveal>03 — Skills</p>
+
+    <div class="skills-grid">
+      @for (category of categories; track category.name; let i = $index) {
+        <div class="skills-category" [appReveal]="(i % 3) * 100">
+          <h3 class="skills-category-name mono">{{ category.name }}</h3>
+          <ul class="skills-tags">
+            @for (tag of category.tags; track tag) {
+              <li class="tag">{{ tag }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
