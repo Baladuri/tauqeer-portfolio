@@ -108,7 +108,8 @@
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
 
-    a {
+    /* plain menu links only — .btn-outline keeps its own padding and color */
+    a:not(.btn-outline) {
       padding: 10px 0;
       color: var(--color-text-muted);
       font-weight: 500;
@@ -122,6 +123,5 @@
   .nav-mobile-cv {
     margin-top: 12px;
     align-self: flex-start;
-    color: var(--color-accent);
   }
 }
