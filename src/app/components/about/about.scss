@@ -1,4 +1,7 @@
 .about {
+  /* the ::before glow bleeds horizontally past the content block by design;
+     clip it at the section so it can't widen the page scroll area */
+  overflow-x: clip;
   min-height: 80vh;
   display: flex;
   align-items: center;

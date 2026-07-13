@@ -6,9 +6,21 @@
       <h1 class="hero-name reveal-load" style="--reveal-index: 1">Tauqeer Ashraf</h1>
 
       <p class="hero-role mono reveal-load" style="--reveal-index: 2" aria-label="Roles">
-        I'm a <span class="hero-role-bracket">&lt;</span>
-        <span class="hero-role-word" [class.fading]="fading()">{{ role() }}</span>
-        <span class="hero-role-bracket">/&gt;</span><span class="hero-role-cursor" aria-hidden="true">|</span>
+        <span class="hero-role-line">
+          I'm a <span class="hero-role-bracket">&lt;</span>
+          <span class="hero-role-word" [class.fading]="fading()">{{ role() }}</span>
+          <span class="hero-role-bracket">/&gt;</span><span class="hero-role-cursor" aria-hidden="true">|</span>
+        </span>
+        <!-- Invisible copies of every role, stacked in the same grid cell, so the
+             block always reserves the tallest role's wrapped height at the current
+             width — cycling roles never shifts the layout below. -->
+        @for (r of roles; track r) {
+          <span class="hero-role-sizer" aria-hidden="true">
+            I'm a <span class="hero-role-bracket">&lt;</span>
+            <span class="hero-role-word">{{ r }}</span>
+            <span class="hero-role-bracket">/&gt;</span><span class="hero-role-cursor">|</span>
+          </span>
+        }
       </p>
 
       <p class="hero-description reveal-load" style="--reveal-index: 3">
@@ -32,19 +44,22 @@
       <div class="hero-photo-wrap reveal-load" style="--reveal-index: 5">
         <img
           class="hero-photo"
-          src="images/profile.png"
+          src="images/profile.webp"
           alt="Portrait of Tauqeer Ashraf"
           width="490"
           height="430"
+          fetchpriority="high"
         />
       </div>
       <img
         class="hero-icons reveal-load"
         style="--reveal-index: 6"
-        src="images/icons-row.png"
+        src="images/icons-row.webp"
+        srcset="images/icons-row-460.webp 460w, images/icons-row.webp 920w"
+        sizes="(max-width: 508px) calc(100vw - 48px), 460px"
         alt=""
-        width="1381"
-        height="335"
+        width="920"
+        height="223"
       />
     </div>
   </div>

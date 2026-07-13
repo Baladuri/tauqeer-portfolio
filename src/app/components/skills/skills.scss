@@ -6,7 +6,9 @@
 .skills-grid {
   margin-top: 48px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  /* min(330px, 100%) lets tracks shrink below 330px on narrow viewports
+     instead of overflowing the container */
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
   gap: 48px 40px;
 }
 

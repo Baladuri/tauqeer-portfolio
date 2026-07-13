@@ -94,6 +94,13 @@
   }
 
   .nav-mobile {
+    /* Overlay below the bar instead of in-flow: an in-flow menu inflates the
+       sticky header while open, so anchor jumps get computed against shifted
+       section positions and land mid-content once the menu closes. */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;

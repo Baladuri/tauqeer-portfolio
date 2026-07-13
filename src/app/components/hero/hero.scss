@@ -1,4 +1,7 @@
 .hero {
+  /* the photo glow (::before) bleeds past the photo by design;
+     clip it at the section so it can't widen the page scroll area */
+  overflow-x: clip;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -37,6 +40,18 @@
 .hero-role {
   font-size: 1.25rem;
   color: var(--color-text-muted);
+  /* stack the live line over invisible copies of every role (grid-area 1/1)
+     so the block is always as tall as the tallest role wraps at this width */
+  display: grid;
+}
+
+.hero-role-line,
+.hero-role-sizer {
+  grid-area: 1 / 1;
+}
+
+.hero-role-sizer {
+  visibility: hidden;
 }
 
 .hero-role-bracket {
